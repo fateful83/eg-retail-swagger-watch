@@ -1,6 +1,6 @@
 # TEST vs PROD drift detected: POS API
 
-- Time: 2026-11-28T14:36:52Z
+- Time: 2026-11-28T23:01:03Z
 - Severity: non_breaking
 - TEST Swagger URL: https://posapi.egretail-test.cloud/swagger/v1/swagger.json
 - PROD Swagger URL: https://posapi.egretail.cloud/swagger/v1/swagger.json
