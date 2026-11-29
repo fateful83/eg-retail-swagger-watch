@@ -1,3 +1,3 @@
 No change for PromotionService [DEV] (7d6b4cf376d5)
-Fetch completed at: 2026-11-28T23:01:04Z
-Fetch duration ms: 565
+Fetch completed at: 2026-11-29T04:02:06Z
+Fetch duration ms: 553
