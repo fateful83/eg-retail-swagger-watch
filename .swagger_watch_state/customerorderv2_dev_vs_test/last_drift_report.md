@@ -1,11 +1,11 @@
 # DEV vs TEST drift detected: CustomerOrderV2
 
-- Time: 2026-12-03T13:55:31Z
+- Time: 2026-12-04T09:20:21Z
 - Severity: non_breaking
 - DEV Swagger URL: https://customerorderv2service.egretail-dev.cloud/swagger/v1/swagger.json
 - TEST Swagger URL: https://customerorderv2service.egretail-test.cloud/swagger/v1/swagger.json
-- DEV hash: `111edc142f9ad2d5bf5497d6e22aa9d1e732d7ec15272facdcee28966b1dd637`
-- TEST hash: `21fe7a92c0d824f9cec83d5363a0a76b8539fe5122e74968c0517a4853a0c90a`
+- DEV hash: `afcf3cbb3b0804d12a4aa8b668b18f3a94878e8d2d215d697399491db6e4df7f`
+- TEST hash: `de0cd47ceb9c46caf3af488a481c6e45b42acdd67ecd234aa583ea4f363b5fed`
 
 ## Summary
 - Only in DEV: 1

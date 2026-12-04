@@ -1,33 +1,33 @@
 # Swagger/OpenAPI change detected: POS API [TEST]
 
-- Time: 2026-12-03T13:55:40Z
-- Fetch completed at: 2026-12-03T13:55:40Z
-- Fetch duration ms: 5594
+- Time: 2026-12-04T09:20:33Z
+- Fetch completed at: 2026-12-04T09:20:33Z
+- Fetch duration ms: 6807
 - Swagger URL: https://posapi.egretail-test.cloud/swagger/v1/swagger.json
-- Previous hash: `0984ad5c9cdcec05a09a6e57d4b72c71b9913fa2f3ab0a2b51b84cc73c59c70e`
-- Current hash: `64e989e0bfaf3bb40b95fb2139353248a314a2abdfa6752b08f98edef6e15d3d`
+- Previous hash: `64e989e0bfaf3bb40b95fb2139353248a314a2abdfa6752b08f98edef6e15d3d`
+- Current hash: `4843d44ebcd5a3bbec03f651a0279f2e99fc0a544ac95a80de8ad623888a8464`
 
 ## Summary
-- Status: breaking
-- Added operations: 0
-- Removed operations: 1
+- Status: non_breaking
+- Added operations: 1
+- Removed operations: 0
 - Changed operations: 0
-- Breaking removed operations: 1
+- Breaking removed operations: 0
 - Breaking changed operations: 0
 - Non-breaking changed operations: 0
 
 ## Added
-- None
+- POST /api/ReceiptOnHold/CountOnHoldReceipts
 
 ## Removed
-- POST /api/ReceiptOnHold/CountOnHoldReceipts
+- None
 
 ## Changed
 - None
 
 ## Breaking classification
-- Removed operations: 1
-  - POST /api/ReceiptOnHold/CountOnHoldReceipts
+- Removed operations: 0
+- None
 
 - Breaking changed operations: 0
 - None
