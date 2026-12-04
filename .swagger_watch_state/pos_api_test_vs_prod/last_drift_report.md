@@ -1,11 +1,11 @@
 # TEST vs PROD drift detected: POS API
 
-- Time: 2026-12-04T09:20:37Z
+- Time: 2026-12-04T19:57:27Z
 - Severity: non_breaking
 - TEST Swagger URL: https://posapi.egretail-test.cloud/swagger/v1/swagger.json
 - PROD Swagger URL: https://posapi.egretail.cloud/swagger/v1/swagger.json
-- TEST hash: `4843d44ebcd5a3bbec03f651a0279f2e99fc0a544ac95a80de8ad623888a8464`
-- PROD hash: `90044c4dd66f1f3d230fe4ceeb0aea8a04c682feeab8bac0fe39e1c33afd6b27`
+- TEST hash: `132e9d891110f6c1c76218429a3f459c802d60449ace9ee30a544da6a0bcc413`
+- PROD hash: `4b885248557f6b896c1be6ca75000b8e8b5b4064e433d0058a3d30e2f535ef46`
 
 ## Summary
 - Only in TEST: 1
