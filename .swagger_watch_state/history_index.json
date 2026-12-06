@@ -7,11 +7,6 @@
       "directory_name": "customerorderv2_dev",
       "snapshots": [
         {
-          "timestamp": "20260609T014556Z",
-          "normalized": "20260609T014556Z.normalized.json",
-          "hash": "20260609T014556Z.sha256"
-        },
-        {
           "timestamp": "20260609T085329Z",
           "normalized": "20260609T085329Z.normalized.json",
           "hash": "20260609T085329Z.sha256"
@@ -3265,6 +3260,11 @@
           "timestamp": "20261205T233106Z",
           "normalized": "20261205T233106Z.normalized.json",
           "hash": "20261205T233106Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042256Z",
+          "normalized": "20261206T042256Z.normalized.json",
+          "hash": "20261206T042256Z.sha256"
         }
       ]
     },
@@ -3274,11 +3274,6 @@
       "environment": "",
       "directory_name": "customerorderv2_prod",
       "snapshots": [
-        {
-          "timestamp": "20260609T014554Z",
-          "normalized": "20260609T014554Z.normalized.json",
-          "hash": "20260609T014554Z.sha256"
-        },
         {
           "timestamp": "20260609T085328Z",
           "normalized": "20260609T085328Z.normalized.json",
@@ -6543,6 +6538,11 @@
           "timestamp": "20261205T233103Z",
           "normalized": "20261205T233103Z.normalized.json",
           "hash": "20261205T233103Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042254Z",
+          "normalized": "20261206T042254Z.normalized.json",
+          "hash": "20261206T042254Z.sha256"
         }
       ]
     },
@@ -6552,11 +6552,6 @@
       "environment": "",
       "directory_name": "customerorderv2_test",
       "snapshots": [
-        {
-          "timestamp": "20260609T014554Z",
-          "normalized": "20260609T014554Z.normalized.json",
-          "hash": "20260609T014554Z.sha256"
-        },
         {
           "timestamp": "20260609T085328Z",
           "normalized": "20260609T085328Z.normalized.json",
@@ -9771,6 +9766,11 @@
           "timestamp": "20261205T233104Z",
           "normalized": "20261205T233104Z.normalized.json",
           "hash": "20261205T233104Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042255Z",
+          "normalized": "20261206T042255Z.normalized.json",
+          "hash": "20261206T042255Z.sha256"
         }
       ]
     },
@@ -9780,11 +9780,6 @@
       "environment": "",
       "directory_name": "itemservice_dev",
       "snapshots": [
-        {
-          "timestamp": "20260609T014618Z",
-          "normalized": "20260609T014618Z.normalized.json",
-          "hash": "20260609T014618Z.sha256"
-        },
         {
           "timestamp": "20260609T085330Z",
           "normalized": "20260609T085330Z.normalized.json",
@@ -13019,6 +13014,11 @@
           "timestamp": "20261205T233111Z",
           "normalized": "20261205T233111Z.normalized.json",
           "hash": "20261205T233111Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042259Z",
+          "normalized": "20261206T042259Z.normalized.json",
+          "hash": "20261206T042259Z.sha256"
         }
       ]
     },
@@ -13028,11 +13028,6 @@
       "environment": "",
       "directory_name": "itemservice_prod",
       "snapshots": [
-        {
-          "timestamp": "20260609T014613Z",
-          "normalized": "20260609T014613Z.normalized.json",
-          "hash": "20260609T014613Z.sha256"
-        },
         {
           "timestamp": "20260609T085331Z",
           "normalized": "20260609T085331Z.normalized.json",
@@ -16292,6 +16287,11 @@
           "timestamp": "20261205T233107Z",
           "normalized": "20261205T233107Z.normalized.json",
           "hash": "20261205T233107Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042258Z",
+          "normalized": "20261206T042258Z.normalized.json",
+          "hash": "20261206T042258Z.sha256"
         }
       ]
     },
@@ -16301,11 +16301,6 @@
       "environment": "",
       "directory_name": "itemservice_test",
       "snapshots": [
-        {
-          "timestamp": "20260609T014610Z",
-          "normalized": "20260609T014610Z.normalized.json",
-          "hash": "20260609T014610Z.sha256"
-        },
         {
           "timestamp": "20260609T085330Z",
           "normalized": "20260609T085330Z.normalized.json",
@@ -19570,6 +19565,11 @@
           "timestamp": "20261205T233109Z",
           "normalized": "20261205T233109Z.normalized.json",
           "hash": "20261205T233109Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042258Z",
+          "normalized": "20261206T042258Z.normalized.json",
+          "hash": "20261206T042258Z.sha256"
         }
       ]
     },
@@ -19579,11 +19579,6 @@
       "environment": "",
       "directory_name": "pos_api_dev",
       "snapshots": [
-        {
-          "timestamp": "20260609T014630Z",
-          "normalized": "20260609T014630Z.normalized.json",
-          "hash": "20260609T014630Z.sha256"
-        },
         {
           "timestamp": "20260609T085331Z",
           "normalized": "20260609T085331Z.normalized.json",
@@ -22623,6 +22618,11 @@
           "timestamp": "20261205T233157Z",
           "normalized": "20261205T233157Z.normalized.json",
           "hash": "20261205T233157Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042319Z",
+          "normalized": "20261206T042319Z.normalized.json",
+          "hash": "20261206T042319Z.sha256"
         }
       ]
     },
@@ -22632,11 +22632,6 @@
       "environment": "",
       "directory_name": "pos_api_prod",
       "snapshots": [
-        {
-          "timestamp": "20260609T014627Z",
-          "normalized": "20260609T014627Z.normalized.json",
-          "hash": "20260609T014627Z.sha256"
-        },
         {
           "timestamp": "20260609T085337Z",
           "normalized": "20260609T085337Z.normalized.json",
@@ -25901,6 +25896,11 @@
           "timestamp": "20261205T233119Z",
           "normalized": "20261205T233119Z.normalized.json",
           "hash": "20261205T233119Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042306Z",
+          "normalized": "20261206T042306Z.normalized.json",
+          "hash": "20261206T042306Z.sha256"
         }
       ]
     },
@@ -25910,11 +25910,6 @@
       "environment": "",
       "directory_name": "pos_api_test",
       "snapshots": [
-        {
-          "timestamp": "20260609T014625Z",
-          "normalized": "20260609T014625Z.normalized.json",
-          "hash": "20260609T014625Z.sha256"
-        },
         {
           "timestamp": "20260609T085338Z",
           "normalized": "20260609T085338Z.normalized.json",
@@ -29139,6 +29134,11 @@
           "timestamp": "20261205T233117Z",
           "normalized": "20261205T233117Z.normalized.json",
           "hash": "20261205T233117Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042305Z",
+          "normalized": "20261206T042305Z.normalized.json",
+          "hash": "20261206T042305Z.sha256"
         }
       ]
     },
@@ -32347,6 +32347,11 @@
           "timestamp": "20261205T233158Z",
           "normalized": "20261205T233158Z.normalized.json",
           "hash": "20261205T233158Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042320Z",
+          "normalized": "20261206T042320Z.normalized.json",
+          "hash": "20261206T042320Z.sha256"
         }
       ]
     },
@@ -32356,11 +32361,6 @@
       "environment": "",
       "directory_name": "promotionservice_prod",
       "snapshots": [
-        {
-          "timestamp": "20260609T014631Z",
-          "normalized": "20260609T014631Z.normalized.json",
-          "hash": "20260609T014631Z.sha256"
-        },
         {
           "timestamp": "20260609T085339Z",
           "normalized": "20260609T085339Z.normalized.json",
@@ -35625,6 +35625,11 @@
           "timestamp": "20261205T233158Z",
           "normalized": "20261205T233158Z.normalized.json",
           "hash": "20261205T233158Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042319Z",
+          "normalized": "20261206T042319Z.normalized.json",
+          "hash": "20261206T042319Z.sha256"
         }
       ]
     },
@@ -35634,11 +35639,6 @@
       "environment": "",
       "directory_name": "promotionservice_test",
       "snapshots": [
-        {
-          "timestamp": "20260609T014631Z",
-          "normalized": "20260609T014631Z.normalized.json",
-          "hash": "20260609T014631Z.sha256"
-        },
         {
           "timestamp": "20260609T085339Z",
           "normalized": "20260609T085339Z.normalized.json",
@@ -38903,6 +38903,11 @@
           "timestamp": "20261205T233158Z",
           "normalized": "20261205T233158Z.normalized.json",
           "hash": "20261205T233158Z.sha256"
+        },
+        {
+          "timestamp": "20261206T042319Z",
+          "normalized": "20261206T042319Z.normalized.json",
+          "hash": "20261206T042319Z.sha256"
         }
       ]
     }
