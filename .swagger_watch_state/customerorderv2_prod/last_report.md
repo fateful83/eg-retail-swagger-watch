@@ -1,10 +1,10 @@
 # Documentation-only change detected: CustomerOrderV2 [PROD]
 
-- Time: 2026-12-06T23:41:06Z
-- Fetch completed at: 2026-12-06T23:41:06Z
-- Fetch duration ms: 544
+- Time: 2026-12-07T04:45:09Z
+- Fetch completed at: 2026-12-07T04:45:09Z
+- Fetch duration ms: 627
 - Swagger URL: https://customerorderv2service.egretail.cloud/swagger/v1/swagger.json
-- Previous hash: `26cf79530786a608f40eddb37b4e84cc7f9df6fa87323dba21ddf2f85cde68c1`
-- Current hash: `a2eca4e127e80bf90e75a72d9abc750c7123175847908914cdf5e8f29c5e88e3`
+- Previous hash: `a2eca4e127e80bf90e75a72d9abc750c7123175847908914cdf5e8f29c5e88e3`
+- Current hash: `6e7c282567237d69483477b48917ec151da646526266a0ebc01ba22cf4fcb6b9`
 
 No contract-level API changes were detected.
