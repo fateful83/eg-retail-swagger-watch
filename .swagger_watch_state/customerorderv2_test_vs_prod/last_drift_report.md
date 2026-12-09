@@ -1,14 +1,14 @@
 # TEST vs PROD drift detected: CustomerOrderV2
 
-- Time: 2026-12-09T02:56:52Z
+- Time: 2026-12-09T19:30:10Z
 - Severity: breaking
 - TEST Swagger URL: https://customerorderv2service.egretail-test.cloud/swagger/v1/swagger.json
 - PROD Swagger URL: https://customerorderv2service.egretail.cloud/swagger/v1/swagger.json
-- TEST hash: `21ec39115f3a1257957b1a2dd23fa8496283f0cb18f7cdacc72b4d99debf8bf6`
-- PROD hash: `c8c7b4ca433c608dd6bbce72573269421831e075c4370d71594df9e0e3ead5c6`
+- TEST hash: `bff61c98080d54a6298056288f0f8ce2274fc5e750dfe283aca19c98021b31d1`
+- PROD hash: `6a47786a03b7ef3a36854784b8e3ab662c1921e7c679ed3aaab3c0f87cb1309d`
 
 ## Summary
-- Only in TEST: 26
+- Only in TEST: 27
 - Only in PROD: 0
 - Present in both but different: 8
 
@@ -33,6 +33,7 @@
 - PATCH /api/gateway/Orders/{orderNumber}/lines/{lineNo}/properties
 - PATCH /api/gateway/Orders/{orderNumber}/properties
 - PATCH /api/gateway/ServiceOrders/{orderNumber}/orderStatus
+- POST /api/gateway/Orders/search
 - POST /api/gateway/Orders/{orderNumber}/copy
 - POST /api/gateway/Orders/{orderNumber}/payments
 - POST /api/gateway/PickLists/{pickListId}/lines/{pickListLineId}/pick
