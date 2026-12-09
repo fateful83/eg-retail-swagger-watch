@@ -16138,7 +16138,8 @@
           "RecommendedServiceOnlyAllowedForProfile",
           "PriceValidToExtendedDueToPromotion",
           "FuturePriceWillSupersedeImportedPrice",
-          "WholesalePriceAdjustedToNetPrice"
+          "WholesalePriceAdjustedToNetPrice",
+          "StoreGroupLocalAttributesIgnoredOnPriceDeletion"
         ],
         "type": "string"
       },
