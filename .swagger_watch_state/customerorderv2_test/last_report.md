@@ -1,36 +1,10 @@
-# Swagger/OpenAPI change detected: CustomerOrderV2 [TEST]
+# Documentation-only change detected: CustomerOrderV2 [TEST]
 
-- Time: 2026-12-09T19:30:08Z
-- Fetch completed at: 2026-12-09T19:30:07Z
-- Fetch duration ms: 1241
+- Time: 2026-12-10T11:39:13Z
+- Fetch completed at: 2026-12-10T11:39:12Z
+- Fetch duration ms: 4542
 - Swagger URL: https://customerorderv2service.egretail-test.cloud/swagger/v1/swagger.json
-- Previous hash: `21ec39115f3a1257957b1a2dd23fa8496283f0cb18f7cdacc72b4d99debf8bf6`
-- Current hash: `bff61c98080d54a6298056288f0f8ce2274fc5e750dfe283aca19c98021b31d1`
+- Previous hash: `bff61c98080d54a6298056288f0f8ce2274fc5e750dfe283aca19c98021b31d1`
+- Current hash: `d223de127e4722c5d56eae224729dac4108d919a3ced9ca46758b12b12a300a4`
 
-## Summary
-- Status: non_breaking
-- Added operations: 1
-- Removed operations: 0
-- Changed operations: 1
-- Breaking removed operations: 0
-- Breaking changed operations: 0
-- Non-breaking changed operations: 1
-
-## Added
-- POST /api/gateway/Orders/search
-
-## Removed
-- None
-
-## Changed
-- GET /api/gateway/Orders
-
-## Breaking classification
-- Removed operations: 0
-- None
-
-- Breaking changed operations: 0
-- None
-
-- Non-breaking changed operations: 1
-  - GET /api/gateway/Orders
+No contract-level API changes were detected.
