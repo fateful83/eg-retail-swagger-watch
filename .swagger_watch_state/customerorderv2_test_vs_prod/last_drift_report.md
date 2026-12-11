@@ -1,11 +1,11 @@
 # TEST vs PROD drift detected: CustomerOrderV2
 
-- Time: 2026-12-10T11:39:28Z
+- Time: 2026-12-11T04:49:42Z
 - Severity: breaking
 - TEST Swagger URL: https://customerorderv2service.egretail-test.cloud/swagger/v1/swagger.json
 - PROD Swagger URL: https://customerorderv2service.egretail.cloud/swagger/v1/swagger.json
-- TEST hash: `d223de127e4722c5d56eae224729dac4108d919a3ced9ca46758b12b12a300a4`
-- PROD hash: `f70dbf4f8a41b7c37e57d1f3694b50d7633e713d0ad3819f632ce3bc29071749`
+- TEST hash: `beefb0e948ce1ead88557c0ffb8bf1b32f286c2e8988030b073001097185167e`
+- PROD hash: `2461fc27b8bf402bee4f7b1bcb20c766993f76733d88f11896996b7200fa6065`
 
 ## Summary
 - Only in TEST: 27
