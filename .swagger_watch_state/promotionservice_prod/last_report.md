@@ -1,3 +1,3 @@
 No change for PromotionService [PROD] (7d6b4cf376d5)
-Fetch completed at: 2026-12-11T22:29:51Z
-Fetch duration ms: 350
+Fetch completed at: 2026-12-12T12:33:04Z
+Fetch duration ms: 295
