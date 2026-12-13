@@ -1,10 +1,10 @@
 # Documentation-only change detected: POS API [PROD]
 
-- Time: 2026-12-12T12:33:03Z
-- Fetch completed at: 2026-12-12T12:33:03Z
-- Fetch duration ms: 6920
+- Time: 2026-12-13T07:06:31Z
+- Fetch completed at: 2026-12-13T07:06:30Z
+- Fetch duration ms: 6474
 - Swagger URL: https://posapi.egretail.cloud/swagger/v1/swagger.json
-- Previous hash: `bea04cc184e21a3821d64a80c80272c5152a8994ad5873bba865dd73f452c725`
-- Current hash: `45f2b30a56f404c8d1f5e9e1cf1d6ddbd01da83f5bddf1a92e78d2e6933b3805`
+- Previous hash: `45f2b30a56f404c8d1f5e9e1cf1d6ddbd01da83f5bddf1a92e78d2e6933b3805`
+- Current hash: `6aafe08332d1adaafd466d754d73ca6ac6f3b1d6e4d0d177bc26d4a072bbe40a`
 
 No contract-level API changes were detected.
