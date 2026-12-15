@@ -1,11 +1,11 @@
 # TEST vs PROD drift detected: ItemService
 
-- Time: 2026-12-14T23:36:46Z
+- Time: 2026-12-15T17:07:30Z
 - Severity: breaking
 - TEST Swagger URL: https://itemservice.egretail-test.cloud/swagger/v1/swagger.json
 - PROD Swagger URL: https://itemservice.egretail.cloud/swagger/v1/swagger.json
-- TEST hash: `89ba2fee84f8d321ff859129276cd3cd35974c6f7b5d83a6bc0a89a37d57b414`
-- PROD hash: `63c266c9d9a6bdf40c95ba1c0416918b916cd49a122f73c1d8273f4aaf19a2ca`
+- TEST hash: `55a6501c92640a7d1a6c7b862dc945e5d57625db16e886ff4e60089ac166ef1c`
+- PROD hash: `89ba2fee84f8d321ff859129276cd3cd35974c6f7b5d83a6bc0a89a37d57b414`
 
 ## Summary
 - Only in TEST: 0
