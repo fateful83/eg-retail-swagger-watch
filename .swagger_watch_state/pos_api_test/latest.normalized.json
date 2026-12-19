@@ -3377,6 +3377,10 @@
             "minimum": 0,
             "type": "integer"
           },
+          "isPredefined": {
+            "description": "Whether the bundle is predefined. False when the bundle price was changed, also when the EAN is the same.",
+            "type": "boolean"
+          },
           "price": {
             "description": "The price of the bundle. Not rounded.",
             "format": "double",
@@ -4007,6 +4011,11 @@
         "additionalProperties": false,
         "description": "Contains coupon information",
         "properties": {
+          "bundleId": {
+            "description": "Id of the discount group the coupon triggers. Matches CartItemDiscountDetail.Id on the cart items the coupon discounts.\r\nSeveral coupons can share one discount group.",
+            "nullable": true,
+            "type": "string"
+          },
           "cartItemIdentificator": {
             "description": "Unique id (within the list) of coupons in a Cart. Use this when changing or deleting a coupon.",
             "format": "int32",
@@ -4022,6 +4031,11 @@
             "description": "Coupon code (EANcode).",
             "type": "string"
           },
+          "couponId": {
+            "description": "The id of the redeemed coupon in this cart, e.g. \"222-97-150665-0\". Unique per redemption. Matches the ids in CartItem.CouponIds.",
+            "nullable": true,
+            "type": "string"
+          },
           "description": {
             "description": "Description of this coupon",
             "nullable": true,
@@ -4030,6 +4044,11 @@
           "expiryDate": {
             "description": "Latest date coupon can be used",
             "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "externalReference": {
+            "description": "The coupon's own external reference (provider coupon reference, or coupon type for coupons without a provider reference).\r\nNot the same value as CartItemDiscountDetail.ExternalReference, which identifies the discount group.",
             "nullable": true,
             "type": "string"
           },
@@ -4258,6 +4277,14 @@
             "minimum": 0,
             "type": "integer"
           },
+          "couponIds": {
+            "description": "Ids of the coupons linked to this cart item. Each id matches CartCoupon.CouponId in Cart.Coupons. Null when no coupon is linked.\r\nA cart item can hold several coupon ids; the coupon that gave a discount has CartCoupon.BundleId equal to that discount's CartItemDiscountDetail.Id.        ///",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
           "deliveryInfo": {
             "allOf": [
               {
@@ -4463,6 +4490,16 @@
         "additionalProperties": false,
         "description": "Represents a discount and how it's spread amoung the cart items",
         "properties": {
+          "campaignReference": {
+            "description": "Campaign reference of the campaign that gave the discount.",
+            "nullable": true,
+            "type": "string"
+          },
+          "campaignTypeId": {
+            "description": "Campaign type id of the campaign that gave the discount.",
+            "nullable": true,
+            "type": "string"
+          },
           "couponCodeUsed": {
             "description": "If this discount originated from a Coupon this is the CouponCode (EANCode) for the coupon used.",
             "nullable": true,
@@ -4499,6 +4536,11 @@
             ],
             "description": "Type of discount\r\nPOSServices.Contracts.ItemSale_1_0.DataContracts.CartItemDiscountDetail.DiscountType"
           },
+          "externalOfferNo": {
+            "description": "External offer number of the campaign that gave the discount.\r\nNot the same value as POSServices.Contracts.ItemSale_1_0.DataContracts.CartItemDiscountDetail.ExternalOfferNumber, which holds the offer code.",
+            "nullable": true,
+            "type": "string"
+          },
           "externalOfferNumber": {
             "description": "Offer code from Promotion.",
             "nullable": true,
@@ -4506,6 +4548,16 @@
           },
           "externalPromotionNumber": {
             "description": "Promotion code from Promotion.",
+            "nullable": true,
+            "type": "string"
+          },
+          "externalReference": {
+            "description": "External reference of the campaign that gave the discount.",
+            "nullable": true,
+            "type": "string"
+          },
+          "externalReference2": {
+            "description": "Second external reference of the campaign that gave the discount.",
             "nullable": true,
             "type": "string"
           },
@@ -23465,22 +23517,29 @@
                         "bundleInfo": {
                           "ean": "9092813",
                           "id": 0,
+                          "isPredefined": true,
                           "price": 1700.0,
                           "text": "Ski bundle"
                         },
                         "cartItemIdentificator": 0,
+                        "couponIds": null,
                         "deliveryInfo": null,
                         "discountContributions": null,
                         "discountDetails": [
                           {
+                            "campaignReference": null,
+                            "campaignTypeId": null,
                             "couponCodeUsed": null,
                             "description": "Ski bundle",
                             "discountAmountPerQuantity": 50.0,
                             "discountEffectType": "Amount",
                             "discountEffectTypeAmount": 0.0,
                             "discountType": "ArticleBundle",
+                            "externalOfferNo": null,
                             "externalOfferNumber": "9092813",
                             "externalPromotionNumber": null,
+                            "externalReference": null,
+                            "externalReference2": null,
                             "id": null,
                             "offerCode": null,
                             "offerNumber": null,
@@ -23545,25 +23604,32 @@
                         "bundleInfo": {
                           "ean": "9092813",
                           "id": 0,
+                          "isPredefined": true,
                           "price": 1700.0,
                           "text": "Ski bundle"
                         },
                         "cartItemIdentificator": 1,
+                        "couponIds": null,
                         "deliveryInfo": null,
                         "discountContributions": null,
                         "discountDetails": [
                           {
+                            "campaignReference": "611",
+                            "campaignTypeId": "7",
                             "couponCodeUsed": null,
                             "description": null,
                             "discountAmountPerQuantity": 150.0,
                             "discountEffectType": "Amount",
                             "discountEffectTypeAmount": 0.0,
                             "discountType": "CampaignPrice",
+                            "externalOfferNo": "EO-1001",
                             "externalOfferNumber": null,
                             "externalPromotionNumber": null,
+                            "externalReference": "797",
+                            "externalReference2": "MIX-4711",
                             "id": null,
                             "offerCode": null,
-                            "offerNumber": null,
+                            "offerNumber": "797",
                             "quantity": 1.0,
                             "totalDiscountAmount": 150.0
                           }
@@ -23625,10 +23691,12 @@
                         "bundleInfo": {
                           "ean": "9092813",
                           "id": 0,
+                          "isPredefined": true,
                           "price": 1700.0,
                           "text": "Ski bundle"
                         },
                         "cartItemIdentificator": 2,
+                        "couponIds": null,
                         "deliveryInfo": null,
                         "discountContributions": null,
                         "discountDetails": [],
@@ -23680,7 +23748,7 @@
                     "orderVersion": null,
                     "payments": null,
                     "sequenceNumber": 122,
-                    "startTime": "2026-12-19T02:47:20.8977585Z",
+                    "startTime": "2026-12-19T11:06:04.7102166Z",
                     "tickets": null,
                     "totals": null,
                     "tracingId": null,
@@ -23744,22 +23812,29 @@
                         "bundleInfo": {
                           "ean": "9092813",
                           "id": 0,
+                          "isPredefined": true,
                           "price": 1700.0,
                           "text": "Ski bundle"
                         },
                         "cartItemIdentificator": 0,
+                        "couponIds": null,
                         "deliveryInfo": null,
                         "discountContributions": null,
                         "discountDetails": [
                           {
+                            "campaignReference": null,
+                            "campaignTypeId": null,
                             "couponCodeUsed": null,
                             "description": "Ski bundle",
                             "discountAmountPerQuantity": 50.0,
                             "discountEffectType": "Amount",
                             "discountEffectTypeAmount": 0.0,
                             "discountType": "ArticleBundle",
+                            "externalOfferNo": null,
                             "externalOfferNumber": "9092813",
                             "externalPromotionNumber": null,
+                            "externalReference": null,
+                            "externalReference2": null,
                             "id": null,
                             "offerCode": null,
                             "offerNumber": null,
@@ -23824,25 +23899,32 @@
                         "bundleInfo": {
                           "ean": "9092813",
                           "id": 0,
+                          "isPredefined": true,
                           "price": 1700.0,
                           "text": "Ski bundle"
                         },
                         "cartItemIdentificator": 1,
+                        "couponIds": null,
                         "deliveryInfo": null,
                         "discountContributions": null,
                         "discountDetails": [
                           {
+                            "campaignReference": "611",
+                            "campaignTypeId": "7",
                             "couponCodeUsed": null,
                             "description": null,
                             "discountAmountPerQuantity": 150.0,
                             "discountEffectType": "Amount",
                             "discountEffectTypeAmount": 0.0,
                             "discountType": "CampaignPrice",
+                            "externalOfferNo": "EO-1001",
                             "externalOfferNumber": null,
                             "externalPromotionNumber": null,
+                            "externalReference": "797",
+                            "externalReference2": "MIX-4711",
                             "id": null,
                             "offerCode": null,
-                            "offerNumber": null,
+                            "offerNumber": "797",
                             "quantity": 1.0,
                             "totalDiscountAmount": 150.0
                           }
@@ -23904,10 +23986,12 @@
                         "bundleInfo": {
                           "ean": "9092813",
                           "id": 0,
+                          "isPredefined": true,
                           "price": 1700.0,
                           "text": "Ski bundle"
                         },
                         "cartItemIdentificator": 2,
+                        "couponIds": null,
                         "deliveryInfo": null,
                         "discountContributions": null,
                         "discountDetails": [],
@@ -23959,7 +24043,7 @@
                     "orderVersion": null,
                     "payments": null,
                     "sequenceNumber": 122,
-                    "startTime": "2026-12-19T02:47:20.8977585Z",
+                    "startTime": "2026-12-19T11:06:04.7102166Z",
                     "tickets": null,
                     "totals": null,
                     "tracingId": null,
@@ -24023,22 +24107,29 @@
                         "bundleInfo": {
                           "ean": "9092813",
                           "id": 0,
+                          "isPredefined": true,
                           "price": 1700.0,
                           "text": "Ski bundle"
                         },
                         "cartItemIdentificator": 0,
+                        "couponIds": null,
                         "deliveryInfo": null,
                         "discountContributions": null,
                         "discountDetails": [
                           {
+                            "campaignReference": null,
+                            "campaignTypeId": null,
                             "couponCodeUsed": null,
                             "description": "Ski bundle",
                             "discountAmountPerQuantity": 50.0,
                             "discountEffectType": "Amount",
                             "discountEffectTypeAmount": 0.0,
                             "discountType": "ArticleBundle",
+                            "externalOfferNo": null,
                             "externalOfferNumber": "9092813",
                             "externalPromotionNumber": null,
+                            "externalReference": null,
+                            "externalReference2": null,
                             "id": null,
                             "offerCode": null,
                             "offerNumber": null,
@@ -24103,25 +24194,32 @@
                         "bundleInfo": {
                           "ean": "9092813",
                           "id": 0,
+                          "isPredefined": true,
                           "price": 1700.0,
                           "text": "Ski bundle"
                         },
                         "cartItemIdentificator": 1,
+                        "couponIds": null,
                         "deliveryInfo": null,
                         "discountContributions": null,
                         "discountDetails": [
                           {
+                            "campaignReference": "611",
+                            "campaignTypeId": "7",
                             "couponCodeUsed": null,
                             "description": null,
                             "discountAmountPerQuantity": 150.0,
                             "discountEffectType": "Amount",
                             "discountEffectTypeAmount": 0.0,
                             "discountType": "CampaignPrice",
+                            "externalOfferNo": "EO-1001",
                             "externalOfferNumber": null,
                             "externalPromotionNumber": null,
+                            "externalReference": "797",
+                            "externalReference2": "MIX-4711",
                             "id": null,
                             "offerCode": null,
-                            "offerNumber": null,
+                            "offerNumber": "797",
                             "quantity": 1.0,
                             "totalDiscountAmount": 150.0
                           }
@@ -24183,10 +24281,12 @@
                         "bundleInfo": {
                           "ean": "9092813",
                           "id": 0,
+                          "isPredefined": true,
                           "price": 1700.0,
                           "text": "Ski bundle"
                         },
                         "cartItemIdentificator": 2,
+                        "couponIds": null,
                         "deliveryInfo": null,
                         "discountContributions": null,
                         "discountDetails": [],
@@ -24238,7 +24338,7 @@
                     "orderVersion": null,
                     "payments": null,
                     "sequenceNumber": 122,
-                    "startTime": "2026-12-19T02:47:20.8977585Z",
+                    "startTime": "2026-12-19T11:06:04.7102166Z",
                     "tickets": null,
                     "totals": null,
                     "tracingId": null,
@@ -24329,16 +24429,430 @@
           "200": {
             "content": {
               "application/json": {
+                "example": {
+                  "cart": {
+                    "barCodeData": null,
+                    "boardingPassAndFlightInfo": null,
+                    "cartId": {
+                      "hashBasedMessageAuthenticationCode": "",
+                      "id": "222-97-150665",
+                      "revision": 2
+                    },
+                    "cartState": "InProgress",
+                    "coupons": [
+                      {
+                        "bundleId": "100000001",
+                        "cartItemIdentificator": 1,
+                        "couponAmount": 35.0,
+                        "couponCode": "1K4DK6CQCIP2ZN5B",
+                        "couponId": "222-97-150665-0",
+                        "description": "Subtotal discount",
+                        "expiryDate": null,
+                        "externalReference": "728",
+                        "imageUrl": null,
+                        "isActive": false,
+                        "isSelectable": false,
+                        "title": "1K4DK6CQCIP2ZN5B",
+                        "type": "Coupon"
+                      }
+                    ],
+                    "currency": "NOK",
+                    "customer": null,
+                    "customerOrderNumber": null,
+                    "customerOrderVariant": null,
+                    "delivery": null,
+                    "externalOrderNumber": null,
+                    "externalOrderNumber2": null,
+                    "isSealingRequired": null,
+                    "items": [
+                      {
+                        "article": {
+                          "ageRequirement": 0,
+                          "colorCode": null,
+                          "colorId": null,
+                          "colorText": null,
+                          "ean": "6011",
+                          "expirationDate": null,
+                          "fullText": null,
+                          "hasGiftReceipt": false,
+                          "includedInMultiPack": false,
+                          "individNumber": null,
+                          "isOpenPrice": false,
+                          "isSecurityTagged": false,
+                          "mainEAN": null,
+                          "mediaId": null,
+                          "modelId": null,
+                          "netCost": 0.0,
+                          "normalPrice": 250.0,
+                          "productInformation": null,
+                          "provider": null,
+                          "scanCode": null,
+                          "scripInfo": null,
+                          "serialNumber": null,
+                          "sizeText": null,
+                          "text": "Pizzabunn, liten, 20",
+                          "timeRequirementEnd": null,
+                          "timeRequirementStart": null
+                        },
+                        "bundleInfo": null,
+                        "cartItemIdentificator": 0,
+                        "couponIds": [
+                          "222-97-150665-0"
+                        ],
+                        "deliveryInfo": null,
+                        "discountContributions": null,
+                        "discountDetails": [
+                          {
+                            "campaignReference": "728",
+                            "campaignTypeId": null,
+                            "couponCodeUsed": "1K4DK6CQCIP2ZN5B",
+                            "description": "Subtotal discount",
+                            "discountAmountPerQuantity": 7.0,
+                            "discountEffectType": "Amount",
+                            "discountEffectTypeAmount": 0.0,
+                            "discountType": "Subtotal",
+                            "externalOfferNo": null,
+                            "externalOfferNumber": null,
+                            "externalPromotionNumber": null,
+                            "externalReference": "eCoupon 222-97-150665-0",
+                            "externalReference2": null,
+                            "id": 100000001,
+                            "offerCode": null,
+                            "offerNumber": null,
+                            "quantity": 5.0,
+                            "totalDiscountAmount": 35.0
+                          }
+                        ],
+                        "fuelInfo": null,
+                        "labelType": null,
+                        "lowestPrice": null,
+                        "lowestPriceDiscount": null,
+                        "note": null,
+                        "notes": null,
+                        "orderedTotal": 0.0,
+                        "parentCartItemIdentificator": null,
+                        "quantity": {
+                          "delivered": 0.0,
+                          "deliveredNow": 0.0,
+                          "ordered": 0.0,
+                          "paid": 0.0,
+                          "paidNow": 0.0,
+                          "quantity": 5.0,
+                          "unitCount": 0,
+                          "unitOfMeasure": "Piece"
+                        },
+                        "shoppingChannel": null,
+                        "total": 1215.0,
+                        "vat": {
+                          "vatPercent": 0.0,
+                          "vatTotal": 0.0
+                        }
+                      }
+                    ],
+                    "loyalty": null,
+                    "loyaltyNumber": null,
+                    "mixTimeout": false,
+                    "netCostDiscountPercentage": 0.0,
+                    "note": null,
+                    "notes": null,
+                    "operationPending": false,
+                    "operator": null,
+                    "orderVersion": null,
+                    "payments": null,
+                    "sequenceNumber": 150665,
+                    "startTime": "2026-12-19T11:06:04.7414677Z",
+                    "tickets": null,
+                    "totals": null,
+                    "tracingId": null,
+                    "vaTs": null
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/ItemSale.AddCouponByDiscountCode_Response"
                 }
               },
               "text/json": {
+                "example": {
+                  "cart": {
+                    "barCodeData": null,
+                    "boardingPassAndFlightInfo": null,
+                    "cartId": {
+                      "hashBasedMessageAuthenticationCode": "",
+                      "id": "222-97-150665",
+                      "revision": 2
+                    },
+                    "cartState": "InProgress",
+                    "coupons": [
+                      {
+                        "bundleId": "100000001",
+                        "cartItemIdentificator": 1,
+                        "couponAmount": 35.0,
+                        "couponCode": "1K4DK6CQCIP2ZN5B",
+                        "couponId": "222-97-150665-0",
+                        "description": "Subtotal discount",
+                        "expiryDate": null,
+                        "externalReference": "728",
+                        "imageUrl": null,
+                        "isActive": false,
+                        "isSelectable": false,
+                        "title": "1K4DK6CQCIP2ZN5B",
+                        "type": "Coupon"
+                      }
+                    ],
+                    "currency": "NOK",
+                    "customer": null,
+                    "customerOrderNumber": null,
+                    "customerOrderVariant": null,
+                    "delivery": null,
+                    "externalOrderNumber": null,
+                    "externalOrderNumber2": null,
+                    "isSealingRequired": null,
+                    "items": [
+                      {
+                        "article": {
+                          "ageRequirement": 0,
+                          "colorCode": null,
+                          "colorId": null,
+                          "colorText": null,
+                          "ean": "6011",
+                          "expirationDate": null,
+                          "fullText": null,
+                          "hasGiftReceipt": false,
+                          "includedInMultiPack": false,
+                          "individNumber": null,
+                          "isOpenPrice": false,
+                          "isSecurityTagged": false,
+                          "mainEAN": null,
+                          "mediaId": null,
+                          "modelId": null,
+                          "netCost": 0.0,
+                          "normalPrice": 250.0,
+                          "productInformation": null,
+                          "provider": null,
+                          "scanCode": null,
+                          "scripInfo": null,
+                          "serialNumber": null,
+                          "sizeText": null,
+                          "text": "Pizzabunn, liten, 20",
+                          "timeRequirementEnd": null,
+                          "timeRequirementStart": null
+                        },
+                        "bundleInfo": null,
+                        "cartItemIdentificator": 0,
+                        "couponIds": [
+                          "222-97-150665-0"
+                        ],
+                        "deliveryInfo": null,
+                        "discountContributions": null,
+                        "discountDetails": [
+                          {
+                            "campaignReference": "728",
+                            "campaignTypeId": null,
+                            "couponCodeUsed": "1K4DK6CQCIP2ZN5B",
+                            "description": "Subtotal discount",
+                            "discountAmountPerQuantity": 7.0,
+                            "discountEffectType": "Amount",
+                            "discountEffectTypeAmount": 0.0,
+                            "discountType": "Subtotal",
+                            "externalOfferNo": null,
+                            "externalOfferNumber": null,
+                            "externalPromotionNumber": null,
+                            "externalReference": "eCoupon 222-97-150665-0",
+                            "externalReference2": null,
+                            "id": 100000001,
+                            "offerCode": null,
+                            "offerNumber": null,
+                            "quantity": 5.0,
+                            "totalDiscountAmount": 35.0
+                          }
+                        ],
+                        "fuelInfo": null,
+                        "labelType": null,
+                        "lowestPrice": null,
+                        "lowestPriceDiscount": null,
+                        "note": null,
+                        "notes": null,
+                        "orderedTotal": 0.0,
+                        "parentCartItemIdentificator": null,
+                        "quantity": {
+                          "delivered": 0.0,
+                          "deliveredNow": 0.0,
+                          "ordered": 0.0,
+                          "paid": 0.0,
+                          "paidNow": 0.0,
+                          "quantity": 5.0,
+                          "unitCount": 0,
+                          "unitOfMeasure": "Piece"
+                        },
+                        "shoppingChannel": null,
+                        "total": 1215.0,
+                        "vat": {
+                          "vatPercent": 0.0,
+                          "vatTotal": 0.0
+                        }
+                      }
+                    ],
+                    "loyalty": null,
+                    "loyaltyNumber": null,
+                    "mixTimeout": false,
+                    "netCostDiscountPercentage": 0.0,
+                    "note": null,
+                    "notes": null,
+                    "operationPending": false,
+                    "operator": null,
+                    "orderVersion": null,
+                    "payments": null,
+                    "sequenceNumber": 150665,
+                    "startTime": "2026-12-19T11:06:04.7414677Z",
+                    "tickets": null,
+                    "totals": null,
+                    "tracingId": null,
+                    "vaTs": null
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/ItemSale.AddCouponByDiscountCode_Response"
                 }
               },
               "text/plain": {
+                "example": {
+                  "cart": {
+                    "barCodeData": null,
+                    "boardingPassAndFlightInfo": null,
+                    "cartId": {
+                      "hashBasedMessageAuthenticationCode": "",
+                      "id": "222-97-150665",
+                      "revision": 2
+                    },
+                    "cartState": "InProgress",
+                    "coupons": [
+                      {
+                        "bundleId": "100000001",
+                        "cartItemIdentificator": 1,
+                        "couponAmount": 35.0,
+                        "couponCode": "1K4DK6CQCIP2ZN5B",
+                        "couponId": "222-97-150665-0",
+                        "description": "Subtotal discount",
+                        "expiryDate": null,
+                        "externalReference": "728",
+                        "imageUrl": null,
+                        "isActive": false,
+                        "isSelectable": false,
+                        "title": "1K4DK6CQCIP2ZN5B",
+                        "type": "Coupon"
+                      }
+                    ],
+                    "currency": "NOK",
+                    "customer": null,
+                    "customerOrderNumber": null,
+                    "customerOrderVariant": null,
+                    "delivery": null,
+                    "externalOrderNumber": null,
+                    "externalOrderNumber2": null,
+                    "isSealingRequired": null,
+                    "items": [
+                      {
+                        "article": {
+                          "ageRequirement": 0,
+                          "colorCode": null,
+                          "colorId": null,
+                          "colorText": null,
+                          "ean": "6011",
+                          "expirationDate": null,
+                          "fullText": null,
+                          "hasGiftReceipt": false,
+                          "includedInMultiPack": false,
+                          "individNumber": null,
+                          "isOpenPrice": false,
+                          "isSecurityTagged": false,
+                          "mainEAN": null,
+                          "mediaId": null,
+                          "modelId": null,
+                          "netCost": 0.0,
+                          "normalPrice": 250.0,
+                          "productInformation": null,
+                          "provider": null,
+                          "scanCode": null,
+                          "scripInfo": null,
+                          "serialNumber": null,
+                          "sizeText": null,
+                          "text": "Pizzabunn, liten, 20",
+                          "timeRequirementEnd": null,
+                          "timeRequirementStart": null
+                        },
+                        "bundleInfo": null,
+                        "cartItemIdentificator": 0,
+                        "couponIds": [
+                          "222-97-150665-0"
+                        ],
+                        "deliveryInfo": null,
+                        "discountContributions": null,
+                        "discountDetails": [
+                          {
+                            "campaignReference": "728",
+                            "campaignTypeId": null,
+                            "couponCodeUsed": "1K4DK6CQCIP2ZN5B",
+                            "description": "Subtotal discount",
+                            "discountAmountPerQuantity": 7.0,
+                            "discountEffectType": "Amount",
+                            "discountEffectTypeAmount": 0.0,
+                            "discountType": "Subtotal",
+                            "externalOfferNo": null,
+                            "externalOfferNumber": null,
+                            "externalPromotionNumber": null,
+                            "externalReference": "eCoupon 222-97-150665-0",
+                            "externalReference2": null,
+                            "id": 100000001,
+                            "offerCode": null,
+                            "offerNumber": null,
+                            "quantity": 5.0,
+                            "totalDiscountAmount": 35.0
+                          }
+                        ],
+                        "fuelInfo": null,
+                        "labelType": null,
+                        "lowestPrice": null,
+                        "lowestPriceDiscount": null,
+                        "note": null,
+                        "notes": null,
+                        "orderedTotal": 0.0,
+                        "parentCartItemIdentificator": null,
+                        "quantity": {
+                          "delivered": 0.0,
+                          "deliveredNow": 0.0,
+                          "ordered": 0.0,
+                          "paid": 0.0,
+                          "paidNow": 0.0,
+                          "quantity": 5.0,
+                          "unitCount": 0,
+                          "unitOfMeasure": "Piece"
+                        },
+                        "shoppingChannel": null,
+                        "total": 1215.0,
+                        "vat": {
+                          "vatPercent": 0.0,
+                          "vatTotal": 0.0
+                        }
+                      }
+                    ],
+                    "loyalty": null,
+                    "loyaltyNumber": null,
+                    "mixTimeout": false,
+                    "netCostDiscountPercentage": 0.0,
+                    "note": null,
+                    "notes": null,
+                    "operationPending": false,
+                    "operator": null,
+                    "orderVersion": null,
+                    "payments": null,
+                    "sequenceNumber": 150665,
+                    "startTime": "2026-12-19T11:06:04.7414677Z",
+                    "tickets": null,
+                    "totals": null,
+                    "tracingId": null,
+                    "vaTs": null
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/ItemSale.AddCouponByDiscountCode_Response"
                 }
