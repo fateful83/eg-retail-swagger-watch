@@ -1734,6 +1734,10 @@
           "currentFixedPrice": {
             "type": "boolean"
           },
+          "currentGTIN": {
+            "nullable": true,
+            "type": "string"
+          },
           "currentItemGroup": {
             "nullable": true,
             "type": "string"
@@ -2057,6 +2061,11 @@
             "nullable": true,
             "readOnly": true,
             "type": "string"
+          },
+          "storeGroupId": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
           },
           "storeGroupName": {
             "nullable": true,

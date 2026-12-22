@@ -15414,6 +15414,11 @@
             "format": "double",
             "nullable": true
           },
+          "storeGroupId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "storeGroupType": {
             "allOf": [
               {
@@ -15535,6 +15540,10 @@
             "nullable": true
           },
           "currentSKU": {
+            "type": "string",
+            "nullable": true
+          },
+          "currentGTIN": {
             "type": "string",
             "nullable": true
           },
