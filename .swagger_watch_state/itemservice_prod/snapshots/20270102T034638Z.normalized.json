@@ -186,7 +186,7 @@
         ],
         "type": "string"
       },
-      "Brand": {
+      "Brand.1": {
         "additionalProperties": false,
         "properties": {
           "brandCategoryCode": {
@@ -409,7 +409,7 @@
         "additionalProperties": false,
         "properties": {
           "createLabelsOnlyForItemsInStockWithinLastNumberOfDays": {
-            "description": "Parameter representing whether to create labels only for items in stock within last number of days",
+            "description": "Number of days an item may be out of stock before label generation stops for it. Labels stop only once\r\nthe item is out of stock and its stock has been unchanged for this many days, so an item with stock on\r\nhand always keeps its labels. An item with no stock record counts as out of stock. 0 disables the check.",
             "format": "int32",
             "type": "integer"
           },
@@ -437,6 +437,30 @@
             "description": "Parameter representing what GTIN prefix would you like to have for new items.",
             "nullable": true,
             "type": "string"
+          },
+          "gtinRangeFrom": {
+            "description": "Lower bound of the GTIN/EAN number series range. Only relevant when GtinSeriesMode is Range.",
+            "format": "int64",
+            "nullable": true,
+            "type": "integer"
+          },
+          "gtinRangeTo": {
+            "description": "Upper bound of the GTIN/EAN number series range. Only relevant when GtinSeriesMode is Range.",
+            "format": "int64",
+            "nullable": true,
+            "type": "integer"
+          },
+          "gtinSeriesMode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GtinSeriesMode"
+              }
+            ],
+            "description": "Parameter representing whether GTIN generation uses a prefix or a from-to range.",
+            "enum": [
+              "Prefix",
+              "Range"
+            ]
           },
           "hiddenAttributes": {
             "allOf": [
@@ -480,11 +504,32 @@
             "description": "Parameter representing whether managing store assortment should be enabled",
             "type": "boolean"
           },
+          "priceCalculationMaxMarginPercent": {
+            "description": "Maximum margin percent for store price calculation warning. Null means no limit configured.",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "priceCalculationMinMarginPercent": {
+            "description": "Minimum margin percent for store price calculation warning. Null means no limit configured.",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
           "priceCalculatorFallbackPercentDecimal": {
             "description": "Parameter representing what value should be used in price calculation when the calculation gets an out of range value, or a denominator is zero.",
             "format": "double",
             "nullable": true,
             "type": "number"
+          },
+          "priceControl": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PriceControl"
+              }
+            ],
+            "description": "On/off settings for the three price-control mechanisms",
+            "nullable": true
           },
           "priceLocalTimeZoneIana": {
             "description": "A iana time zone, e.g. 'Europe/Oslo'.\r\nhttps://www.iana.org/time-zones",
@@ -511,6 +556,14 @@
             "nullable": true,
             "type": "string"
           },
+          "reservedPluRanges": {
+            "description": "Numeric ranges reserved for central PLU values. An empty list means no PLU restriction applies.",
+            "items": {
+              "$ref": "#/components/schemas/ReservedPluRange"
+            },
+            "nullable": true,
+            "type": "array"
+          },
           "supportedLanguages": {
             "items": {
               "$ref": "#/components/schemas/Language"
@@ -524,15 +577,11 @@
             "type": "string"
           },
           "useAssortmentPerProfile": {
-            "description": "Flag representing whether tenant uses assortment per profile or not.\r\nWhen parameter UsePlanningCodes is enabled, the value of the parameter UseAssortmentPerProfile does not have any impact on the system.",
+            "description": "Flag representing whether tenant uses assortment per profile or not.",
             "type": "boolean"
           },
           "useModelItems": {
             "description": "Flag representing whether tenant uses model or non-model items.",
-            "type": "boolean"
-          },
-          "usePlanningCodes": {
-            "description": "Flag representing whether tenant uses planning codes or not.",
             "type": "boolean"
           },
           "useValuesPerProfile": {
@@ -542,66 +591,7 @@
         },
         "type": "object"
       },
-      "Collection": {
-        "additionalProperties": false,
-        "properties": {
-          "code": {
-            "description": "A unique code of the collection.",
-            "nullable": true,
-            "type": "string"
-          },
-          "createdBy": {
-            "nullable": true,
-            "type": "string"
-          },
-          "createdDate": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "description": {
-            "maxLength": 255,
-            "nullable": true,
-            "type": "string"
-          },
-          "displayText": {
-            "nullable": true,
-            "readOnly": true,
-            "type": "string"
-          },
-          "id": {
-            "format": "int32",
-            "readOnly": true,
-            "type": "integer"
-          },
-          "inactive": {
-            "readOnly": true,
-            "type": "boolean"
-          },
-          "isDefault": {
-            "readOnly": true,
-            "type": "boolean"
-          },
-          "modifiedBy": {
-            "nullable": true,
-            "type": "string"
-          },
-          "modifiedDate": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "name": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "type": "object"
-      },
-      "Color": {
+      "Color.1": {
         "additionalProperties": false,
         "properties": {
           "colorGroup": {
@@ -687,7 +677,7 @@
           "brand": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Brand"
+                "$ref": "#/components/schemas/Brand.1"
               }
             ],
             "nullable": true,
@@ -1017,29 +1007,7 @@
         },
         "type": "object"
       },
-      "CreateDeliveryDatesRequest": {
-        "additionalProperties": false,
-        "properties": {
-          "deliveryDate": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/DeliveryDate"
-              }
-            ],
-            "nullable": true
-          },
-          "deliveryDateListsIds": {
-            "items": {
-              "format": "int32",
-              "type": "integer"
-            },
-            "nullable": true,
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "CreateItemList": {
+      "CreateItemList.1": {
         "additionalProperties": false,
         "properties": {
           "description": {
@@ -1056,110 +1024,6 @@
           },
           "private": {
             "type": "boolean"
-          }
-        },
-        "type": "object"
-      },
-      "DeleteDeliveryDatesRequest": {
-        "additionalProperties": false,
-        "properties": {
-          "deliveryDateListsIds": {
-            "items": {
-              "format": "int32",
-              "type": "integer"
-            },
-            "nullable": true,
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "DeliveryDate": {
-        "additionalProperties": false,
-        "properties": {
-          "customDeliveryDate": {
-            "description": "If true, the store can override the date.",
-            "type": "boolean"
-          },
-          "date": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "id": {
-            "format": "int32",
-            "readOnly": true,
-            "type": "integer"
-          },
-          "identifier": {
-            "format": "int32",
-            "type": "integer"
-          },
-          "orderDeadlineDate": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "DeliveryDateGrid": {
-        "additionalProperties": false,
-        "properties": {
-          "customDeliveryDate": {
-            "description": "If true, the store can override the date.",
-            "type": "boolean"
-          },
-          "date": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "dateWeek": {
-            "nullable": true,
-            "type": "string"
-          },
-          "deliveryDateListId": {
-            "format": "int32",
-            "type": "integer"
-          },
-          "id": {
-            "format": "int32",
-            "readOnly": true,
-            "type": "integer"
-          },
-          "identifier": {
-            "format": "int32",
-            "type": "integer"
-          },
-          "orderDeadlineDate": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "orderDeadlineDateWeek": {
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "DeliveryDateUpdate": {
-        "additionalProperties": false,
-        "properties": {
-          "customDeliveryDate": {
-            "description": "If true, the store can override the date.",
-            "type": "boolean"
-          },
-          "date": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "orderDeadlineDate": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
           }
         },
         "type": "object"
@@ -1430,6 +1294,13 @@
         ],
         "type": "string"
       },
+      "GtinSeriesMode": {
+        "enum": [
+          "Prefix",
+          "Range"
+        ],
+        "type": "string"
+      },
       "HiddenAttributes": {
         "additionalProperties": false,
         "properties": {
@@ -1568,6 +1439,11 @@
             ],
             "nullable": true
           },
+          "scheduledImportDate": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
           "seasonId": {
             "nullable": true,
             "type": "string"
@@ -1605,7 +1481,7 @@
           "storeGroupType": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/StoreGroupType"
+                "$ref": "#/components/schemas/StoreGroupType.1"
               }
             ],
             "nullable": true
@@ -1750,7 +1626,7 @@
           "storeGroupType": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/StoreGroupType"
+                "$ref": "#/components/schemas/StoreGroupType.1"
               }
             ],
             "nullable": true
@@ -1800,9 +1676,10 @@
             "type": "string"
           },
           "consumerUnitQty": {
-            "format": "int32",
+            "description": "Quantity in supplier package. Supports up to 3 decimal places.",
+            "format": "double",
             "nullable": true,
-            "type": "integer"
+            "type": "number"
           },
           "costCarrier": {
             "nullable": true,
@@ -1833,9 +1710,10 @@
             "type": "string"
           },
           "currentConsumerUnitQty": {
-            "format": "int32",
+            "description": "Quantity in supplier package on the current item. Supports up to 3 decimal places.",
+            "format": "double",
             "nullable": true,
-            "type": "integer"
+            "type": "number"
           },
           "currentCostCarrier": {
             "nullable": true,
@@ -1924,12 +1802,6 @@
             "items": {
               "$ref": "#/components/schemas/ItemValidationError"
             },
-            "nullable": true,
-            "type": "array"
-          },
-          "errors": {
-            "description": "This field is not serialized to JSON.\r\nMapping methods use it to create a query which can be translated to SQL.\r\nUse ItemService.Api.Contracts.PricatImport.ImportItem.ErrorList  property to obtain errors.",
-            "items": {},
             "nullable": true,
             "type": "array"
           },
@@ -2024,10 +1896,6 @@
             "type": "integer"
           },
           "itemName": {
-            "nullable": true,
-            "type": "string"
-          },
-          "itemPlanningCode": {
             "nullable": true,
             "type": "string"
           },
@@ -2201,7 +2069,7 @@
           "storeGroupType": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/StoreGroupType"
+                "$ref": "#/components/schemas/StoreGroupType.1"
               }
             ],
             "nullable": true
@@ -2240,12 +2108,6 @@
             "items": {
               "$ref": "#/components/schemas/ItemValidationWarning"
             },
-            "nullable": true,
-            "type": "array"
-          },
-          "warnings": {
-            "description": "This field is not serialized to JSON.\r\nMapping methods use it to create a query which can be translated to SQL.\r\nUse ItemService.Api.Contracts.PricatImport.ImportItem.WarningList  property to obtain errors.",
-            "items": {},
             "nullable": true,
             "type": "array"
           },
@@ -2367,7 +2229,7 @@
         "additionalProperties": false,
         "type": "object"
       },
-      "ItemCategory": {
+      "ItemCategory.1": {
         "additionalProperties": false,
         "properties": {
           "code": {
@@ -2424,7 +2286,7 @@
         ],
         "type": "object"
       },
-      "ItemList": {
+      "ItemList.1": {
         "additionalProperties": false,
         "properties": {
           "count": {
@@ -2689,7 +2551,9 @@
           "IngredientQuantityNotInZeroOneRange",
           "IngredientNameRequired",
           "GrossQuantityCannotBeLessThanNetQuantity",
+          "ManagedByHqAndByStoreCannotBeTrueAtTheSameTime",
           "ItemMustBeIngredientOrHaveIngredientWithQtyOne",
+          "InsufficientAreaAccess",
           "ItemMustBeIngredient",
           "QuantityPerUnitMustBeInRange",
           "NumberOfUnitsMustBeInRange",
@@ -2700,15 +2564,34 @@
           "IngredientNumbersFromMultipleNonAlternativeItems",
           "InvalidAlternativeItem",
           "CannotModifyDefaultIngredientQuantities",
+          "PricePeriodCannotOverlapOnExistingPriceStartDate",
+          "PriceEndDateMustBeLaterThanStartDate",
           "FastLaneDoesNotSupportNewItems",
           "DefaultIngredientCannotBeDeleted",
           "IngredientNumberRequiredForDeletion",
           "InvalidNutritionValue",
           "InvalidAllergenValue",
+          "UnknownSubSupplier",
           "InvalidAgeGroupValue",
           "AgeGroupRequiresActiveSubstance",
           "SubSupplierItemNoAlreadyExistsOnDifferentItem",
-          "SubSupplierItemNoAlreadyFoundOnPreviousItemInFile"
+          "SubSupplierItemNoAlreadyFoundOnPreviousItemInFile",
+          "HighlightedTextNotFound",
+          "IngredientQuantityMustBeGreaterThanZero",
+          "GtinNotAllowedForLocalItem",
+          "GtinRangeExhausted",
+          "TaraCannotExceedWeight",
+          "IncorrectStorePriceSignOnSupplierDiscount",
+          "IncorrectStorePriceSignOnFreight",
+          "IncorrectStorePriceSignOnRetailerKickback",
+          "IncorrectStorePriceSignOnLocalDiscount1",
+          "IncorrectStorePriceSignOnLocalDiscount2",
+          "IncorrectStorePriceSignOnCalculatedBreakage",
+          "IncorrectStorePriceSignOnCustoms",
+          "IncorrectStorePriceSignOnHandlingCosts",
+          "GtinWithinReservedRange",
+          "MeasureCannotBeNegative",
+          "MainSupplierCannotBeDeletedFromCommon"
         ],
         "type": "string"
       },
@@ -2769,17 +2652,24 @@
           "BreakBulkCantBeSetOnTUItem",
           "DepositItemCreatedAsPlaceholder",
           "ShelfLocationCantBeCreated",
+          "SomeAlternativeGTINsWillNotBeImported",
+          "SomeValuesWillNotBeUpdatedDueToInsufficientPermissions",
           "SomeMenuGroupWillNotBeImportedToMenu",
           "SomeIngredientWillNotBeImportedToRecipe",
           "SomeAllergensWillNotBeImported",
           "SomeNutritionWillNotBeImported",
           "MultipleIngredientsWithQuantityOne",
+          "PriceWillNotBeImportedBecauseToDateInPast",
           "IngredientToDeleteDoesNotExist",
           "RecommendedServiceCodeInvalid",
           "RecommendedActionCodeRequired",
           "RecommendedActionCodeNotValidForServiceCode",
           "RecommendedLocationCodeNotValidForProfile",
-          "RecommendedServiceOnlyAllowedForProfile"
+          "RecommendedServiceOnlyAllowedForProfile",
+          "PriceValidToExtendedDueToPromotion",
+          "FuturePriceWillSupersedeImportedPrice",
+          "WholesalePriceAdjustedToNetPrice",
+          "StoreGroupLocalAttributesIgnoredOnPriceDeletion"
         ],
         "type": "string"
       },
@@ -2807,124 +2697,7 @@
         },
         "type": "object"
       },
-      "MarketingCode": {
-        "additionalProperties": false,
-        "properties": {
-          "code": {
-            "nullable": true,
-            "type": "string"
-          },
-          "createdBy": {
-            "nullable": true,
-            "type": "string"
-          },
-          "createdDate": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "description": {
-            "maxLength": 255,
-            "nullable": true,
-            "type": "string"
-          },
-          "displayText": {
-            "nullable": true,
-            "readOnly": true,
-            "type": "string"
-          },
-          "id": {
-            "format": "int32",
-            "readOnly": true,
-            "type": "integer"
-          },
-          "inactive": {
-            "readOnly": true,
-            "type": "boolean"
-          },
-          "isDefault": {
-            "readOnly": true,
-            "type": "boolean"
-          },
-          "modifiedBy": {
-            "nullable": true,
-            "type": "string"
-          },
-          "modifiedDate": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "name": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "type": "object"
-      },
-      "MarketingExclusivity": {
-        "additionalProperties": false,
-        "properties": {
-          "code": {
-            "description": "A unique code of the marketing exclusivity.",
-            "nullable": true,
-            "type": "string"
-          },
-          "createdBy": {
-            "nullable": true,
-            "type": "string"
-          },
-          "createdDate": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "description": {
-            "maxLength": 255,
-            "type": "string"
-          },
-          "displayText": {
-            "nullable": true,
-            "readOnly": true,
-            "type": "string"
-          },
-          "id": {
-            "format": "int32",
-            "readOnly": true,
-            "type": "integer"
-          },
-          "inactive": {
-            "readOnly": true,
-            "type": "boolean"
-          },
-          "isDefault": {
-            "readOnly": true,
-            "type": "boolean"
-          },
-          "modifiedBy": {
-            "nullable": true,
-            "type": "string"
-          },
-          "modifiedDate": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "name": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "description",
-          "name"
-        ],
-        "type": "object"
-      },
-      "NonsaleType": {
+      "NonsaleType.1": {
         "additionalProperties": false,
         "properties": {
           "code": {
@@ -2978,7 +2751,7 @@
         ],
         "type": "object"
       },
-      "Nutrition": {
+      "Nutrition.1": {
         "additionalProperties": false,
         "properties": {
           "code": {
@@ -3073,85 +2846,26 @@
         ],
         "type": "string"
       },
-      "PlanningCode": {
+      "PriceControl": {
         "additionalProperties": false,
+        "description": "On/off settings for the three price-control mechanisms of the price-suggestion job.",
         "properties": {
-          "appliedInStoreGroups": {
-            "items": {
-              "$ref": "#/components/schemas/StoreGroup"
-            },
-            "nullable": true,
-            "type": "array"
-          },
-          "code": {
-            "nullable": true,
-            "type": "string"
-          },
-          "createdBy": {
-            "nullable": true,
-            "type": "string"
-          },
-          "createdDate": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "description": {
-            "maxLength": 255,
-            "nullable": true,
-            "type": "string"
-          },
-          "displayText": {
-            "nullable": true,
-            "readOnly": true,
-            "type": "string"
-          },
-          "earliestDelivery": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "id": {
-            "format": "int32",
-            "readOnly": true,
-            "type": "integer"
-          },
-          "inactive": {
-            "readOnly": true,
+          "franchisePriceControl": {
+            "description": "Franchise stores approve central changes before they take effect. A central retail-price or assortment\r\nchange creates an approval item per franchise store; it takes effect at that store only after approval.",
             "type": "boolean"
           },
-          "isCurrent": {
+          "keepMarginSuggestions": {
+            "description": "When a profile's wholesale (cost) price changes without a retail change, creates a suggested retail\r\nprice that keeps the previous margin, for review. Removed if the retail price is changed.",
             "type": "boolean"
           },
-          "isDefault": {
-            "readOnly": true,
+          "wholesalePriceCascade": {
+            "description": "Automatically pushes cost-side changes (wholesale/net price, supplier discount, freight and the\r\nrecalculated margin) from a profile or price zone down to its store prices. Retail prices are not\r\nchanged and no approval is created.",
             "type": "boolean"
-          },
-          "latestDelivery": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "modifiedBy": {
-            "nullable": true,
-            "type": "string"
-          },
-          "modifiedDate": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "name": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": "string"
           }
         },
-        "required": [
-          "name"
-        ],
         "type": "object"
       },
-      "ProcurementRule": {
+      "ProcurementRule.1": {
         "additionalProperties": false,
         "properties": {
           "code": {
@@ -3229,7 +2943,7 @@
         },
         "type": "object"
       },
-      "ReplenishmentCode": {
+      "ReplenishmentCode.1": {
         "additionalProperties": false,
         "properties": {
           "code": {
@@ -3345,6 +3059,23 @@
           "description",
           "name"
         ],
+        "type": "object"
+      },
+      "ReservedPluRange": {
+        "additionalProperties": false,
+        "description": "A numeric range reserved for central PLU values. PLU values entered on items must fall outside every reserved range.",
+        "properties": {
+          "from": {
+            "description": "Inclusive lower bound.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "to": {
+            "description": "Inclusive upper bound.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
         "type": "object"
       },
       "RoundingAmountOperator": {
@@ -3931,75 +3662,7 @@
         ],
         "type": "object"
       },
-      "ServiceLevel": {
-        "additionalProperties": false,
-        "properties": {
-          "code": {
-            "nullable": true,
-            "type": "string"
-          },
-          "createdBy": {
-            "nullable": true,
-            "type": "string"
-          },
-          "createdDate": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "description": {
-            "maxLength": 255,
-            "type": "string"
-          },
-          "displayText": {
-            "nullable": true,
-            "readOnly": true,
-            "type": "string"
-          },
-          "id": {
-            "format": "int32",
-            "readOnly": true,
-            "type": "integer"
-          },
-          "inactive": {
-            "readOnly": true,
-            "type": "boolean"
-          },
-          "isDefault": {
-            "readOnly": true,
-            "type": "boolean"
-          },
-          "isDeleted": {
-            "readOnly": true,
-            "type": "boolean"
-          },
-          "modifiedBy": {
-            "nullable": true,
-            "type": "string"
-          },
-          "modifiedDate": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "name": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": "string"
-          },
-          "serviceLevelPercent": {
-            "format": "double",
-            "maximum": 100,
-            "minimum": 0.5,
-            "type": "number"
-          }
-        },
-        "required": [
-          "description",
-          "name"
-        ],
-        "type": "object"
-      },
-      "Size": {
+      "Size.1": {
         "additionalProperties": false,
         "properties": {
           "createdBy": {
@@ -4278,7 +3941,7 @@
           "storeGroupType": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/StoreGroupType"
+                "$ref": "#/components/schemas/StoreGroupType.1"
               }
             ],
             "enum": [
@@ -4293,7 +3956,7 @@
         },
         "type": "object"
       },
-      "StoreGroupType": {
+      "StoreGroupType.1": {
         "enum": [
           "Team",
           "Profile",
@@ -4304,7 +3967,7 @@
         ],
         "type": "string"
       },
-      "TradingUnit": {
+      "TradingUnit.1": {
         "additionalProperties": false,
         "properties": {
           "createdBy": {
@@ -4550,29 +4213,7 @@
         ],
         "type": "object"
       },
-      "UpdateDeliveryDatesRequest": {
-        "additionalProperties": false,
-        "properties": {
-          "deliveryDate": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/DeliveryDateUpdate"
-              }
-            ],
-            "nullable": true
-          },
-          "deliveryDateListsIds": {
-            "items": {
-              "format": "int32",
-              "type": "integer"
-            },
-            "nullable": true,
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "UpdateItemList": {
+      "UpdateItemList.1": {
         "additionalProperties": false,
         "properties": {
           "description": {
@@ -4911,15 +4552,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/AlternativeGroupUpdate"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -5054,15 +4686,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/AlternativeGroupUpdate"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -5261,15 +4884,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/BrandCategory"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -5412,15 +5026,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/BrandCategory"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -5549,7 +5154,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Brand"
+                    "$ref": "#/components/schemas/Brand.1"
                   },
                   "type": "array"
                 }
@@ -5557,7 +5162,7 @@
               "text/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Brand"
+                    "$ref": "#/components/schemas/Brand.1"
                   },
                   "type": "array"
                 }
@@ -5565,7 +5170,7 @@
               "text/plain": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Brand"
+                    "$ref": "#/components/schemas/Brand.1"
                   },
                   "type": "array"
                 }
@@ -5597,7 +5202,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Brand"
+                    "$ref": "#/components/schemas/Brand.1"
                   }
                 ]
               }
@@ -5606,16 +5211,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Brand"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Brand"
+                    "$ref": "#/components/schemas/Brand.1"
                   }
                 ]
               }
@@ -5624,7 +5220,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Brand"
+                    "$ref": "#/components/schemas/Brand.1"
                   }
                 ]
               }
@@ -5699,17 +5295,17 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Brand"
+                  "$ref": "#/components/schemas/Brand.1"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Brand"
+                  "$ref": "#/components/schemas/Brand.1"
                 }
               },
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Brand"
+                  "$ref": "#/components/schemas/Brand.1"
                 }
               }
             },
@@ -5748,7 +5344,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Brand"
+                    "$ref": "#/components/schemas/Brand.1"
                   }
                 ]
               }
@@ -5757,16 +5353,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Brand"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Brand"
+                    "$ref": "#/components/schemas/Brand.1"
                   }
                 ]
               }
@@ -5775,7 +5362,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Brand"
+                    "$ref": "#/components/schemas/Brand.1"
                   }
                 ]
               }
@@ -6004,15 +5591,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Classification"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -6196,15 +5774,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Classification"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -6342,440 +5911,6 @@
         ]
       }
     },
-    "/api/Collections": {
-      "get": {
-        "parameters": [
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          },
-          {
-            "description": "Skips the first n results",
-            "in": "query",
-            "name": "$skip",
-            "schema": {
-              "format": "int32",
-              "type": "number"
-            }
-          },
-          {
-            "description": "Returns the first n results",
-            "in": "query",
-            "name": "$top",
-            "schema": {
-              "format": "int32",
-              "type": "number"
-            }
-          },
-          {
-            "description": "Filters the results using oData Notation",
-            "in": "query",
-            "name": "$filter",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Orders the results by the fields listed",
-            "in": "query",
-            "name": "$orderby",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/Collection"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/Collection"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/Collection"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "Collections"
-        ]
-      },
-      "post": {
-        "parameters": [
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Collection"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Collection"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Collection"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Collection"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "Collections"
-        ]
-      }
-    },
-    "/api/Collections/{id}": {
-      "delete": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "Collections"
-        ]
-      },
-      "get": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Collection"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Collection"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Collection"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "Collections"
-        ]
-      },
-      "put": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Collection"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Collection"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Collection"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Collection"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "Collections"
-        ]
-      }
-    },
-    "/api/Collections/{id}/ToggleIsActive": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "Collections"
-        ]
-      }
-    },
-    "/api/Collections/{id}/ToggleIsDefault": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "Collections"
-        ]
-      }
-    },
     "/api/Colors/upsertByName": {
       "post": {
         "parameters": [
@@ -6808,14 +5943,6 @@
                 "type": "array"
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              }
-            },
             "application/x-jsonlines": {
               "schema": {
                 "items": {
@@ -6840,7 +5967,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Color"
+                    "$ref": "#/components/schemas/Color.1"
                   },
                   "type": "array"
                 }
@@ -6848,7 +5975,7 @@
               "text/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Color"
+                    "$ref": "#/components/schemas/Color.1"
                   },
                   "type": "array"
                 }
@@ -6856,7 +5983,7 @@
               "text/plain": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Color"
+                    "$ref": "#/components/schemas/Color.1"
                   },
                   "type": "array"
                 }
@@ -6988,15 +6115,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ConcessionCreate"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -7181,15 +6299,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ConcessionUpdate"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -7417,15 +6526,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/CommissionPercentage"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -7579,15 +6679,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/CommissionPercentage"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -7654,15 +6745,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "items": {
-                  "format": "int32",
-                  "type": "integer"
-                },
-                "type": "array"
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "items": {
                   "format": "int32",
@@ -7827,15 +6909,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ConcessionStoresCreateUpdate"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -7978,15 +7051,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ConcessionStoresCreateUpdate"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -8096,15 +7160,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "items": {
-                  "format": "int32",
-                  "type": "integer"
-                },
-                "type": "array"
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "items": {
                   "format": "int32",
@@ -8311,15 +7366,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Country"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -8457,15 +7503,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Country"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -8578,332 +7615,6 @@
         },
         "tags": [
           "Countries"
-        ]
-      }
-    },
-    "/api/DeliveryDateList/DeliveryDates/{id}": {
-      "delete": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/DeleteDeliveryDatesRequest"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/DeleteDeliveryDatesRequest"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/DeleteDeliveryDatesRequest"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/DeleteDeliveryDatesRequest"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "DeliveryDateList"
-        ]
-      },
-      "put": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/UpdateDeliveryDatesRequest"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/UpdateDeliveryDatesRequest"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/UpdateDeliveryDatesRequest"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/UpdateDeliveryDatesRequest"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "DeliveryDateList"
-        ]
-      }
-    },
-    "/api/DeliveryDateList/{id}": {
-      "get": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/DeliveryDateGrid"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/DeliveryDateGrid"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/DeliveryDateGrid"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "DeliveryDateList"
-        ]
-      }
-    },
-    "/api/DeliveryDateList/{listId}/DeliveryDates": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "listId",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/CreateDeliveryDatesRequest"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/CreateDeliveryDatesRequest"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/CreateDeliveryDatesRequest"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/CreateDeliveryDatesRequest"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "DeliveryDateList"
         ]
       }
     },
@@ -9023,15 +7734,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ExcelExportTemplateCreate"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -9118,15 +7820,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ExcelExportTemplateUpdate"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -9906,15 +8599,6 @@
                 "type": "array"
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "items": {
-                  "format": "int32",
-                  "type": "integer"
-                },
-                "type": "array"
-              }
-            },
             "application/x-jsonlines": {
               "schema": {
                 "items": {
@@ -10095,15 +8779,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "items": {
-                  "format": "int32",
-                  "type": "integer"
-                },
-                "type": "array"
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "items": {
                   "format": "int32",
@@ -10311,19 +8986,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/FixItemIdentifierErrorsType"
-                  }
-                ],
-                "enum": [
-                  "UpdateExistingItems",
-                  "CreateNewItems"
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -10482,15 +9144,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "items": {
-                  "format": "int32",
-                  "type": "integer"
-                },
-                "type": "array"
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "items": {
                   "format": "int32",
@@ -10663,15 +9316,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "items": {
-                  "format": "int32",
-                  "type": "integer"
-                },
-                "type": "array"
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "items": {
                   "format": "int32",
@@ -11047,15 +9691,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ValidationOptionsWithSelectedItems"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -11209,7 +9844,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ItemCategory"
+                    "$ref": "#/components/schemas/ItemCategory.1"
                   },
                   "type": "array"
                 }
@@ -11217,7 +9852,7 @@
               "text/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ItemCategory"
+                    "$ref": "#/components/schemas/ItemCategory.1"
                   },
                   "type": "array"
                 }
@@ -11225,7 +9860,7 @@
               "text/plain": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ItemCategory"
+                    "$ref": "#/components/schemas/ItemCategory.1"
                   },
                   "type": "array"
                 }
@@ -11257,7 +9892,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ItemCategory"
+                    "$ref": "#/components/schemas/ItemCategory.1"
                   }
                 ]
               }
@@ -11266,16 +9901,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ItemCategory"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ItemCategory"
+                    "$ref": "#/components/schemas/ItemCategory.1"
                   }
                 ]
               }
@@ -11284,7 +9910,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ItemCategory"
+                    "$ref": "#/components/schemas/ItemCategory.1"
                   }
                 ]
               }
@@ -11400,17 +10026,17 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemCategory"
+                  "$ref": "#/components/schemas/ItemCategory.1"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemCategory"
+                  "$ref": "#/components/schemas/ItemCategory.1"
                 }
               },
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemCategory"
+                  "$ref": "#/components/schemas/ItemCategory.1"
                 }
               }
             },
@@ -11449,7 +10075,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ItemCategory"
+                    "$ref": "#/components/schemas/ItemCategory.1"
                   }
                 ]
               }
@@ -11458,16 +10084,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ItemCategory"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ItemCategory"
+                    "$ref": "#/components/schemas/ItemCategory.1"
                   }
                 ]
               }
@@ -11476,7 +10093,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ItemCategory"
+                    "$ref": "#/components/schemas/ItemCategory.1"
                   }
                 ]
               }
@@ -11643,7 +10260,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ItemList"
+                    "$ref": "#/components/schemas/ItemList.1"
                   },
                   "type": "array"
                 }
@@ -11651,7 +10268,7 @@
               "text/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ItemList"
+                    "$ref": "#/components/schemas/ItemList.1"
                   },
                   "type": "array"
                 }
@@ -11659,7 +10276,7 @@
               "text/plain": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ItemList"
+                    "$ref": "#/components/schemas/ItemList.1"
                   },
                   "type": "array"
                 }
@@ -11691,7 +10308,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/CreateItemList"
+                    "$ref": "#/components/schemas/CreateItemList.1"
                   }
                 ]
               }
@@ -11700,16 +10317,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/CreateItemList"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/CreateItemList"
+                    "$ref": "#/components/schemas/CreateItemList.1"
                   }
                 ]
               }
@@ -11718,7 +10326,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/CreateItemList"
+                    "$ref": "#/components/schemas/CreateItemList.1"
                   }
                 ]
               }
@@ -11835,7 +10443,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/UpdateItemList"
+                    "$ref": "#/components/schemas/UpdateItemList.1"
                   }
                 ]
               }
@@ -11844,16 +10452,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/UpdateItemList"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/UpdateItemList"
+                    "$ref": "#/components/schemas/UpdateItemList.1"
                   }
                 ]
               }
@@ -11862,7 +10461,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/UpdateItemList"
+                    "$ref": "#/components/schemas/UpdateItemList.1"
                   }
                 ]
               }
@@ -12330,15 +10929,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/UseItemList"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -12683,15 +11273,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ItemType"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -12875,15 +11456,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ItemType"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -13001,792 +11573,6 @@
         ]
       }
     },
-    "/api/MarketingCodes": {
-      "get": {
-        "parameters": [
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          },
-          {
-            "description": "Skips the first n results",
-            "in": "query",
-            "name": "$skip",
-            "schema": {
-              "format": "int32",
-              "type": "number"
-            }
-          },
-          {
-            "description": "Returns the first n results",
-            "in": "query",
-            "name": "$top",
-            "schema": {
-              "format": "int32",
-              "type": "number"
-            }
-          },
-          {
-            "description": "Filters the results using oData Notation",
-            "in": "query",
-            "name": "$filter",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Orders the results by the fields listed",
-            "in": "query",
-            "name": "$orderby",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "MarketingCodes"
-        ]
-      },
-      "post": {
-        "parameters": [
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "MarketingCodes"
-        ]
-      }
-    },
-    "/api/MarketingCodes/{id}": {
-      "get": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MarketingCode"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MarketingCode"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/MarketingCode"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "MarketingCodes"
-        ]
-      },
-      "put": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingCode"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "MarketingCodes"
-        ]
-      }
-    },
-    "/api/MarketingCodes/{id}/ToggleIsActive": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "MarketingCodes"
-        ]
-      }
-    },
-    "/api/MarketingCodes/{id}/ToggleIsDefault": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "MarketingCodes"
-        ]
-      }
-    },
-    "/api/MarketingExclusivities": {
-      "get": {
-        "parameters": [
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          },
-          {
-            "description": "Skips the first n results",
-            "in": "query",
-            "name": "$skip",
-            "schema": {
-              "format": "int32",
-              "type": "number"
-            }
-          },
-          {
-            "description": "Returns the first n results",
-            "in": "query",
-            "name": "$top",
-            "schema": {
-              "format": "int32",
-              "type": "number"
-            }
-          },
-          {
-            "description": "Filters the results using oData Notation",
-            "in": "query",
-            "name": "$filter",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Orders the results by the fields listed",
-            "in": "query",
-            "name": "$orderby",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "MarketingExclusivities"
-        ]
-      },
-      "post": {
-        "parameters": [
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "MarketingExclusivities"
-        ]
-      }
-    },
-    "/api/MarketingExclusivities/{id}": {
-      "get": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MarketingExclusivity"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MarketingExclusivity"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/MarketingExclusivity"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "MarketingExclusivities"
-        ]
-      },
-      "put": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/MarketingExclusivity"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "MarketingExclusivities"
-        ]
-      }
-    },
-    "/api/MarketingExclusivities/{id}/ToggleIsActive": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "MarketingExclusivities"
-        ]
-      }
-    },
-    "/api/MarketingExclusivities/{id}/ToggleIsDefault": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "MarketingExclusivities"
-        ]
-      }
-    },
     "/api/NonsaleType": {
       "get": {
         "parameters": [
@@ -13841,7 +11627,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/NonsaleType"
+                    "$ref": "#/components/schemas/NonsaleType.1"
                   },
                   "type": "array"
                 }
@@ -13849,7 +11635,7 @@
               "text/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/NonsaleType"
+                    "$ref": "#/components/schemas/NonsaleType.1"
                   },
                   "type": "array"
                 }
@@ -13857,7 +11643,7 @@
               "text/plain": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/NonsaleType"
+                    "$ref": "#/components/schemas/NonsaleType.1"
                   },
                   "type": "array"
                 }
@@ -13889,7 +11675,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/NonsaleType"
+                    "$ref": "#/components/schemas/NonsaleType.1"
                   }
                 ]
               }
@@ -13898,16 +11684,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/NonsaleType"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/NonsaleType"
+                    "$ref": "#/components/schemas/NonsaleType.1"
                   }
                 ]
               }
@@ -13916,7 +11693,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/NonsaleType"
+                    "$ref": "#/components/schemas/NonsaleType.1"
                   }
                 ]
               }
@@ -13992,7 +11769,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/NonsaleType"
+                    "$ref": "#/components/schemas/NonsaleType.1"
                   }
                 ]
               }
@@ -14001,16 +11778,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/NonsaleType"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/NonsaleType"
+                    "$ref": "#/components/schemas/NonsaleType.1"
                   }
                 ]
               }
@@ -14019,7 +11787,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/NonsaleType"
+                    "$ref": "#/components/schemas/NonsaleType.1"
                   }
                 ]
               }
@@ -14143,7 +11911,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Nutrition"
+                    "$ref": "#/components/schemas/Nutrition.1"
                   },
                   "type": "array"
                 }
@@ -14151,7 +11919,7 @@
               "text/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Nutrition"
+                    "$ref": "#/components/schemas/Nutrition.1"
                   },
                   "type": "array"
                 }
@@ -14159,7 +11927,7 @@
               "text/plain": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Nutrition"
+                    "$ref": "#/components/schemas/Nutrition.1"
                   },
                   "type": "array"
                 }
@@ -14197,15 +11965,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/NutritionDetails"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -14356,15 +12115,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/NutritionDetails"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -14439,399 +12189,6 @@
         ]
       }
     },
-    "/api/PlanningCodes": {
-      "get": {
-        "parameters": [
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          },
-          {
-            "description": "Skips the first n results",
-            "in": "query",
-            "name": "$skip",
-            "schema": {
-              "format": "int32",
-              "type": "number"
-            }
-          },
-          {
-            "description": "Returns the first n results",
-            "in": "query",
-            "name": "$top",
-            "schema": {
-              "format": "int32",
-              "type": "number"
-            }
-          },
-          {
-            "description": "Filters the results using oData Notation",
-            "in": "query",
-            "name": "$filter",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Orders the results by the fields listed",
-            "in": "query",
-            "name": "$orderby",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "PlanningCodes"
-        ]
-      },
-      "post": {
-        "parameters": [
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "PlanningCodes"
-        ]
-      }
-    },
-    "/api/PlanningCodes/{id}": {
-      "get": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlanningCode"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlanningCode"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlanningCode"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "PlanningCodes"
-        ]
-      },
-      "put": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/PlanningCode"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "PlanningCodes"
-        ]
-      }
-    },
-    "/api/PlanningCodes/{id}/ToggleIsActive": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "PlanningCodes"
-        ]
-      }
-    },
-    "/api/PlanningCodes/{id}/ToggleIsDefault": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "PlanningCodes"
-        ]
-      }
-    },
     "/api/ProcurementRules": {
       "get": {
         "parameters": [
@@ -14886,7 +12243,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ProcurementRule"
+                    "$ref": "#/components/schemas/ProcurementRule.1"
                   },
                   "type": "array"
                 }
@@ -14894,7 +12251,7 @@
               "text/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ProcurementRule"
+                    "$ref": "#/components/schemas/ProcurementRule.1"
                   },
                   "type": "array"
                 }
@@ -14902,7 +12259,7 @@
               "text/plain": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ProcurementRule"
+                    "$ref": "#/components/schemas/ProcurementRule.1"
                   },
                   "type": "array"
                 }
@@ -14934,7 +12291,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ProcurementRule"
+                    "$ref": "#/components/schemas/ProcurementRule.1"
                   }
                 ]
               }
@@ -14943,16 +12300,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ProcurementRule"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ProcurementRule"
+                    "$ref": "#/components/schemas/ProcurementRule.1"
                   }
                 ]
               }
@@ -14961,7 +12309,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ProcurementRule"
+                    "$ref": "#/components/schemas/ProcurementRule.1"
                   }
                 ]
               }
@@ -15077,17 +12425,17 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProcurementRule"
+                  "$ref": "#/components/schemas/ProcurementRule.1"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProcurementRule"
+                  "$ref": "#/components/schemas/ProcurementRule.1"
                 }
               },
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProcurementRule"
+                  "$ref": "#/components/schemas/ProcurementRule.1"
                 }
               }
             },
@@ -15126,7 +12474,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ProcurementRule"
+                    "$ref": "#/components/schemas/ProcurementRule.1"
                   }
                 ]
               }
@@ -15135,16 +12483,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ProcurementRule"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ProcurementRule"
+                    "$ref": "#/components/schemas/ProcurementRule.1"
                   }
                 ]
               }
@@ -15153,7 +12492,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ProcurementRule"
+                    "$ref": "#/components/schemas/ProcurementRule.1"
                   }
                 ]
               }
@@ -15320,7 +12659,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
+                    "$ref": "#/components/schemas/ReplenishmentCode.1"
                   },
                   "type": "array"
                 }
@@ -15328,7 +12667,7 @@
               "text/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
+                    "$ref": "#/components/schemas/ReplenishmentCode.1"
                   },
                   "type": "array"
                 }
@@ -15336,7 +12675,7 @@
               "text/plain": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
+                    "$ref": "#/components/schemas/ReplenishmentCode.1"
                   },
                   "type": "array"
                 }
@@ -15368,7 +12707,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
+                    "$ref": "#/components/schemas/ReplenishmentCode.1"
                   }
                 ]
               }
@@ -15377,16 +12716,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
+                    "$ref": "#/components/schemas/ReplenishmentCode.1"
                   }
                 ]
               }
@@ -15395,7 +12725,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
+                    "$ref": "#/components/schemas/ReplenishmentCode.1"
                   }
                 ]
               }
@@ -15511,17 +12841,17 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReplenishmentCode"
+                  "$ref": "#/components/schemas/ReplenishmentCode.1"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReplenishmentCode"
+                  "$ref": "#/components/schemas/ReplenishmentCode.1"
                 }
               },
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReplenishmentCode"
+                  "$ref": "#/components/schemas/ReplenishmentCode.1"
                 }
               }
             },
@@ -15560,7 +12890,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
+                    "$ref": "#/components/schemas/ReplenishmentCode.1"
                   }
                 ]
               }
@@ -15569,16 +12899,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
+                    "$ref": "#/components/schemas/ReplenishmentCode.1"
                   }
                 ]
               }
@@ -15587,7 +12908,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/ReplenishmentCode"
+                    "$ref": "#/components/schemas/ReplenishmentCode.1"
                   }
                 ]
               }
@@ -15816,15 +13137,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ReportCategory"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -16000,15 +13312,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ReportCategory"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -16250,15 +13553,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/RoundingRule"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -16393,15 +13687,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/RoundingRule"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -16643,15 +13928,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SearchableColor"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -16786,15 +14062,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SearchableColor"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -16993,15 +14260,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SeasonCode"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -17136,15 +14394,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SeasonCode"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -17386,15 +14635,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SeasonDetails"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -17570,15 +14810,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SeasonDetails"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -17777,15 +15008,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SerialNumberAttribute"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -17920,15 +15142,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SerialNumberAttribute"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -18145,15 +15358,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SerialNumberAttributeValue"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -18299,15 +15503,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SerialNumberAttributeValue"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -18515,15 +15710,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SerialNumberType"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -18699,15 +15885,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SerialNumberType"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -18967,15 +16144,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SerialNumberTypeAttribute"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -19149,15 +16317,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SerialNumberTypeAttribute"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -19320,440 +16479,6 @@
         ]
       }
     },
-    "/api/ServiceLevels": {
-      "get": {
-        "parameters": [
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          },
-          {
-            "description": "Skips the first n results",
-            "in": "query",
-            "name": "$skip",
-            "schema": {
-              "format": "int32",
-              "type": "number"
-            }
-          },
-          {
-            "description": "Returns the first n results",
-            "in": "query",
-            "name": "$top",
-            "schema": {
-              "format": "int32",
-              "type": "number"
-            }
-          },
-          {
-            "description": "Filters the results using oData Notation",
-            "in": "query",
-            "name": "$filter",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Orders the results by the fields listed",
-            "in": "query",
-            "name": "$orderby",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  },
-                  "type": "array"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "ServiceLevels"
-        ]
-      },
-      "post": {
-        "parameters": [
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "format": "int32",
-                  "type": "integer"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "ServiceLevels"
-        ]
-      }
-    },
-    "/api/ServiceLevels/{id}": {
-      "delete": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "ServiceLevels"
-        ]
-      },
-      "get": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ServiceLevel"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ServiceLevel"
-                }
-              },
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ServiceLevel"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "ServiceLevels"
-        ]
-      },
-      "put": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  }
-                ]
-              }
-            },
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  }
-                ]
-              }
-            },
-            "text/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ServiceLevel"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "ServiceLevels"
-        ]
-      }
-    },
-    "/api/ServiceLevels/{id}/ToggleIsActive": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "ServiceLevels"
-        ]
-      }
-    },
-    "/api/ServiceLevels/{id}/ToggleIsDefault": {
-      "post": {
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Specifies the identifier of the user who triggered the request",
-            "in": "header",
-            "name": "lrs-userid",
-            "required": true,
-            "schema": {
-              "default": "ZGV2ZWxvcGVy",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorBody"
-                }
-              }
-            },
-            "description": "Validation error"
-          }
-        },
-        "tags": [
-          "ServiceLevels"
-        ]
-      }
-    },
     "/api/SizeTemplates": {
       "get": {
         "parameters": [
@@ -19862,15 +16587,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SizeTemplate"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -20013,15 +16729,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SizeTemplate"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -20256,15 +16963,6 @@
                 ]
               }
             },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SizeTemplateSize"
-                  }
-                ]
-              }
-            },
             "text/json": {
               "schema": {
                 "allOf": [
@@ -20338,15 +17036,6 @@
               }
             },
             "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/SizeTemplateSize"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
               "schema": {
                 "allOf": [
                   {
@@ -20483,7 +17172,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Size"
+                    "$ref": "#/components/schemas/Size.1"
                   },
                   "type": "array"
                 }
@@ -20491,7 +17180,7 @@
               "text/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Size"
+                    "$ref": "#/components/schemas/Size.1"
                   },
                   "type": "array"
                 }
@@ -20499,7 +17188,7 @@
               "text/plain": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Size"
+                    "$ref": "#/components/schemas/Size.1"
                   },
                   "type": "array"
                 }
@@ -20531,7 +17220,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Size"
+                    "$ref": "#/components/schemas/Size.1"
                   }
                 ]
               }
@@ -20540,16 +17229,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Size"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Size"
+                    "$ref": "#/components/schemas/Size.1"
                   }
                 ]
               }
@@ -20558,7 +17238,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Size"
+                    "$ref": "#/components/schemas/Size.1"
                   }
                 ]
               }
@@ -20633,17 +17313,17 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Size"
+                  "$ref": "#/components/schemas/Size.1"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Size"
+                  "$ref": "#/components/schemas/Size.1"
                 }
               },
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Size"
+                  "$ref": "#/components/schemas/Size.1"
                 }
               }
             },
@@ -20682,7 +17362,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Size"
+                    "$ref": "#/components/schemas/Size.1"
                   }
                 ]
               }
@@ -20691,16 +17371,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Size"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Size"
+                    "$ref": "#/components/schemas/Size.1"
                   }
                 ]
               }
@@ -20709,7 +17380,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Size"
+                    "$ref": "#/components/schemas/Size.1"
                   }
                 ]
               }
@@ -20931,7 +17602,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/TradingUnit"
+                    "$ref": "#/components/schemas/TradingUnit.1"
                   }
                 ]
               }
@@ -20940,16 +17611,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/TradingUnit"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/TradingUnit"
+                    "$ref": "#/components/schemas/TradingUnit.1"
                   }
                 ]
               }
@@ -20958,7 +17620,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/TradingUnit"
+                    "$ref": "#/components/schemas/TradingUnit.1"
                   }
                 ]
               }
@@ -21034,7 +17696,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/TradingUnit"
+                    "$ref": "#/components/schemas/TradingUnit.1"
                   }
                 ]
               }
@@ -21043,16 +17705,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/TradingUnit"
-                  }
-                ]
-              }
-            },
-            "application/json-patch+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/TradingUnit"
+                    "$ref": "#/components/schemas/TradingUnit.1"
                   }
                 ]
               }
@@ -21061,7 +17714,7 @@
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/TradingUnit"
+                    "$ref": "#/components/schemas/TradingUnit.1"
                   }
                 ]
               }
@@ -21178,6 +17831,104 @@
   "security": [
     {
       "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Activity"
+    },
+    {
+      "name": "AlternativeGroups"
+    },
+    {
+      "name": "BrandCategories"
+    },
+    {
+      "name": "Brands"
+    },
+    {
+      "name": "Classifications"
+    },
+    {
+      "name": "Colors"
+    },
+    {
+      "name": "Concession"
+    },
+    {
+      "name": "ConcessionStores"
+    },
+    {
+      "name": "Configuration"
+    },
+    {
+      "name": "Countries"
+    },
+    {
+      "name": "ExcelExportTemplates"
+    },
+    {
+      "name": "FileExport"
+    },
+    {
+      "name": "Imports"
+    },
+    {
+      "name": "ItemCategories"
+    },
+    {
+      "name": "ItemLists"
+    },
+    {
+      "name": "ItemSegmentation"
+    },
+    {
+      "name": "ItemTypes"
+    },
+    {
+      "name": "NonsaleType"
+    },
+    {
+      "name": "Nutritions"
+    },
+    {
+      "name": "ProcurementRules"
+    },
+    {
+      "name": "ReplenishmentCodes"
+    },
+    {
+      "name": "ReportCategories"
+    },
+    {
+      "name": "RoundingRecoveryRetailPrices"
+    },
+    {
+      "name": "SearchableColors"
+    },
+    {
+      "name": "SeasonCodes"
+    },
+    {
+      "name": "Seasons"
+    },
+    {
+      "name": "SerialNumberAttributes"
+    },
+    {
+      "name": "SerialNumberTypes"
+    },
+    {
+      "name": "Sizes"
+    },
+    {
+      "name": "SizeTemplates"
+    },
+    {
+      "name": "StoreGroups"
+    },
+    {
+      "name": "TradingUnits"
     }
   ]
 }
