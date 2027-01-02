@@ -1,11 +1,11 @@
 # Swagger/OpenAPI change detected: ItemService [PROD]
 
-- Time: 2027-01-02T03:46:38Z
-- Fetch completed at: 2027-01-02T03:46:38Z
-- Fetch duration ms: 816
+- Time: 2027-01-02T12:42:33Z
+- Fetch completed at: 2027-01-02T12:42:33Z
+- Fetch duration ms: 644
 - Swagger URL: https://itemservice.egretail.cloud/swagger/v1/swagger.json
-- Previous hash: `89ba2fee84f8d321ff859129276cd3cd35974c6f7b5d83a6bc0a89a37d57b414`
-- Current hash: `55a6501c92640a7d1a6c7b862dc945e5d57625db16e886ff4e60089ac166ef1c`
+- Previous hash: `55a6501c92640a7d1a6c7b862dc945e5d57625db16e886ff4e60089ac166ef1c`
+- Current hash: `89ba2fee84f8d321ff859129276cd3cd35974c6f7b5d83a6bc0a89a37d57b414`
 
 ## Summary
 - Status: breaking
